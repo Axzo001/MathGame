@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────
+#  Quantum Odyssey — .gitignore
+# ─────────────────────────────────────────────────
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.pyc
+
+# Virtual environments
+venv/
+env/
+.env
+.venv/
+ENV/
+
+# ─── SENSITIVE: never commit these ───
+# Player saves and config (contains API key!)
+saves/config.json
+saves/slot_*.json
+saves/*.json
+
+# ─── OS cruft ───
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ─── IDE files ───
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ─── Logs ───
+*.log

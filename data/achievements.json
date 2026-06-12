@@ -1,0 +1,19 @@
+{
+    "first_steps": {"name": "🌟 First Steps", "description": "Complete your first puzzle", "xp_reward": 50},
+    "on_fire": {"name": "🔥 On Fire!", "description": "10 correct answers in a row", "xp_reward": 200},
+    "speed_demon": {"name": "⚡ Speed Demon", "description": "Answer 5 problems in under 3 seconds each", "xp_reward": 150},
+    "big_brain": {"name": "🧠 Big Brain", "description": "Complete a zone without using hints", "xp_reward": 300},
+    "comeback_kid": {"name": "💪 Comeback Kid", "description": "Win a battle with less than 10 HP", "xp_reward": 250},
+    "century": {"name": "📚 Century Scholar", "description": "Solve 100 total problems", "xp_reward": 500},
+    "streak_7": {"name": "🏅 Week Warrior", "description": "Play for 7 consecutive days", "xp_reward": 300},
+    "perfectionist": {"name": "👑 Perfectionist", "description": "100% accuracy in a minigame", "xp_reward": 400},
+    "boss_slayer": {"name": "⚔️ Boss Slayer", "description": "Defeat your first boss", "xp_reward": 200},
+    "math_ninja": {"name": "🥷 Math Ninja", "description": "Get a 25-combo streak", "xp_reward": 500},
+    "rocket_master": {"name": "🚀 Rocket Master", "description": "Reach max altitude in Rocket Launch", "xp_reward": 300},
+    "bridge_architect": {"name": "🏗️ Bridge Architect", "description": "Build a perfect bridge (10/10)", "xp_reward": 300},
+    "chapter1_complete": {"name": "📖 Arithmos Champion", "description": "Complete Chapter 1", "xp_reward": 500},
+    "gold_hoarder": {"name": "🪙 Gold Hoarder", "description": "Accumulate 5000 gold", "xp_reward": 200},
+    "level_10": {"name": "🎓 Double Digits", "description": "Reach Level 10", "xp_reward": 300},
+    "level_20": {"name": "🏆 Elite Numerist", "description": "Reach Level 20", "xp_reward": 500},
+    "no_damage": {"name": "🛡️ Untouchable", "description": "Complete a zone without taking damage", "xp_reward": 400}
+}

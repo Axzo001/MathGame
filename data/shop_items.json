@@ -1,0 +1,12 @@
+{
+    "hint_potion": {"name": "🧪 Hint Potion", "description": "Reveals a hint for the current puzzle", "cost": 100, "type": "consumable"},
+    "shield_crystal": {"name": "🛡️ Shield Crystal", "description": "Blocks 1 wrong answer penalty", "cost": 250, "type": "consumable"},
+    "time_extender": {"name": "⏱️ Time Extender", "description": "+10 seconds on timed challenges", "cost": 150, "type": "consumable"},
+    "xp_gem": {"name": "💎 XP Gem", "description": "+50% XP for next 3 problems", "cost": 300, "type": "consumable"},
+    "formula_scroll": {"name": "📖 Formula Scroll", "description": "Shows a useful math formula", "cost": 200, "type": "consumable"},
+    "master_key": {"name": "🗝️ Master Key", "description": "Skip one puzzle (limited!)", "cost": 500, "type": "consumable"},
+    "health_potion": {"name": "❤️ Health Potion", "description": "Restores 30 HP", "cost": 120, "type": "consumable"},
+    "full_heal": {"name": "💖 Full Heal", "description": "Restores HP to maximum", "cost": 350, "type": "consumable"},
+    "lucky_coin": {"name": "🍀 Lucky Coin", "description": "+25% gold from next 5 encounters", "cost": 200, "type": "consumable"},
+    "combo_charm": {"name": "✨ Combo Charm", "description": "Your combo doesn't reset on next wrong answer", "cost": 400, "type": "consumable"}
+}
