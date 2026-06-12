@@ -2,7 +2,15 @@
 import os
 import json
 
-CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "saves", "config.json")
+_USER_HOME_CONFIG = os.path.join(os.path.expanduser("~"), ".quantum-odyssey", "config.json")
+_LOCAL_REPO_CONFIG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "saves", "config.json")
+
+if os.path.exists(_LOCAL_REPO_CONFIG):
+    CONFIG_PATH = _LOCAL_REPO_CONFIG
+else:
+    CONFIG_PATH = _USER_HOME_CONFIG
+
+
 
 # ─────────────────────────────────────────────────────────────────────
 # Config Cache — reads config.json once per session, then caches it.

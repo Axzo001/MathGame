@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-odyssey-saga"
+version = "1.0.0"
+description = "An epic, terminal-based math RPG with AI quest generation, 7 minigames, and bilingual support."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Axzo001" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Games/Entertainment :: Role-Playing",
+    "Topic :: Education",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Axzo001/MathGame"
+Bug-Tracker = "https://github.com/Axzo001/MathGame/issues"
+
+[project.scripts]
+quantum-odyssey = "quantum_odyssey.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quantum_odyssey*"]
+
+[tool.setuptools.package-data]
+quantum_odyssey = [
+    "data/*.json",
+    "sounds/*.wav"
+]

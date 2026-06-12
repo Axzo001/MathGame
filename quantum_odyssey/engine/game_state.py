@@ -494,11 +494,17 @@ class GameState:
 def get_save_dir() -> str:
     """Return the path to the ``saves/`` directory, creating it if needed.
 
-    The directory is located alongside the project root.
+    Checks for a local repository saves/ directory, otherwise falls back to
+    user home directory (~/.quantum-odyssey/saves).
     """
-    save_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'saves')
+    local_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'saves')
+    if os.path.isdir(local_path):
+        save_path = local_path
+    else:
+        save_path = os.path.join(os.path.expanduser('~'), '.quantum-odyssey', 'saves')
     os.makedirs(save_path, exist_ok=True)
     return save_path
+
 
 
 def save_game(state: GameState, slot: int = 1):

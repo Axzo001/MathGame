@@ -128,95 +128,109 @@ Difficulty scales from **Beginner** → **Intermediate** → **Advanced** → **
 
 ## Getting Started
 
-### 1. Clone the repository
+### 🚀 Option A: Install as a global CLI tool (Recommended)
+
+You can install the game directly from GitHub and run it from anywhere in your terminal:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/quantum-odyssey.git
-cd quantum-odyssey
+pip install git+https://github.com/Axzo001/MathGame.git
 ```
 
-### 2. Set up your config
+Once installed, play the game simply by running:
 
 ```bash
-cp saves/config.example.json saves/config.json
+quantum-odyssey
 ```
 
-Then open `saves/config.json` and fill in your API key if you want AI mode:
+*Note: In this mode, your configurations and game saves are stored safely inside your user home directory at `~/.quantum-odyssey/`.*
 
-```json
-{
-    "gemini_api_key": "YOUR_API_KEY_HERE",
-    "gemini_model": "gemini-2.0-flash",
-    "language": "en",
-    "math_material": "Mixed",
-    "target_level": "Middle School",
-    "ai_difficulty": "intermediate"
-}
-```
+---
 
-> **Note:** You can get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com). The AI quest mode also works offline without a key — the built-in story engine kicks in automatically.
+### 💻 Option B: Run locally from source
 
-### 3. Run the game
+If you want to run it from the cloned repository:
 
-```bash
-python main.py
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Axzo001/MathGame.git
+   cd MathGame
+   ```
 
-### 4. (Optional) Set API key via environment variable
+2. **Configure your API Key:**
+   Copy the example config:
+   ```bash
+   cp saves/config.example.json saves/config.json
+   ```
+   Open `saves/config.json` and fill in your Gemini API key:
+   ```json
+   {
+       "gemini_api_key": "YOUR_API_KEY_HERE",
+       "gemini_model": "gemini-1.5-flash",
+       "language": "en",
+       "math_material": "Mixed",
+       "target_level": "Middle School",
+       "ai_difficulty": "intermediate"
+   }
+   ```
 
-```bash
-export GEMINI_API_KEY="your_key_here"
-python main.py
-```
+3. **Run the game:**
+   ```bash
+   python -m quantum_odyssey
+   ```
 
 ---
 
 ## Project Structure
 
 ```
-quantum-odyssey/
+MathGame/
 │
-├── main.py                    # Entry point: main menu, game loop
+├── pyproject.toml             # Build system & CLI entrypoint configuration
+├── LICENSE                    # MIT License
+├── README.md                  # Project documentation
 │
-├── engine/                    # Core game systems
-│   ├── display.py             # ANSI colors, typewriter, ASCII art renderer
-│   ├── game_state.py          # Player state, save/load, XP/level system
-│   ├── input_handler.py       # Arrow-key menus, answer validation, stats viewer
-│   ├── ai_engine.py           # Gemini API connection, query packaging
-│   ├── translation.py         # EN/ID translation with cached config I/O
-│   ├── scene_art.py           # ASCII art library (zones, characters, weather)
-│   ├── progression.py         # Achievements, skill tree, score bonuses
-│   ├── combat.py              # Battle system, enemy stats, turn logic
-│   └── sound.py               # Sound effects via system audio (optional)
+├── saves/                     # Local developer saves (git-ignored)
+│   └── config.example.json    # Example configuration file
 │
-├── story/                     # Narrative content
-│   ├── chapter1_arithmos.py   # Chapter 1: 5 zones + boss (full story)
-│   ├── story_manager.py       # Shop, events, hub, minigame arcade, rewards
-│   ├── ai_quest.py            # AI infinite quest orchestrator
-│   └── offline_narrative.py   # Built-in story rooms (works without API key)
-│
-├── puzzles/                   # Math puzzle generation
-│   └── puzzle_factory.py      # Procedural puzzle factory (all topics + difficulties)
-│
-├── minigames/                 # 7 standalone minigames
-│   ├── math_sprint.py
-│   ├── rocket_launch.py
-│   ├── bridge_builder.py
-│   ├── number_ninja.py
-│   ├── pattern_dj.py
-│   ├── star_collector.py
-│   └── treasure_chest.py
-│
-├── data/                      # Static data files
-│   └── achievements.json      # Achievement definitions
-│
-├── sounds/                    # Optional sound effects (WAV/MP3)
-│
-└── saves/                     # Runtime-generated (git-ignored)
-    ├── config.example.json    # ← Copy to config.json and fill in your key
-    ├── config.json            # Your local settings & API key (NOT in git)
-    └── slot_*.json            # Save game files (NOT in git)
+└── quantum_odyssey/           # Package directory
+    ├── __init__.py            # Package initialization
+    ├── __main__.py            # CLI entry point runner
+    ├── main.py                # Main menu and loop orchestrator
+    │
+    ├── engine/                # Core game systems
+    │   ├── display.py         # ANSI colors, typewriter, ASCII art renderer
+    │   ├── game_state.py      # Player state, save/load, XP/level system
+    │   ├── input_handler.py   # Arrow-key menus, answer validation, stats viewer
+    │   ├── ai_engine.py       # Gemini API connection, query packaging
+    │   ├── translation.py     # EN/ID translation with cached config I/O
+    │   ├── scene_art.py       # ASCII art library (zones, characters, weather)
+    │   ├── progression.py     # Achievements, skill tree, score bonuses
+    │   ├── combat.py          # Battle system, enemy stats, turn logic
+    │   └── sound.py           # Sound effects via system audio (optional)
+    │
+    ├── story/                 # Narrative content
+    │   ├── chapter1_arithmos.py  # Chapter 1: 5 zones + boss (full story)
+    │   ├── story_manager.py   # Shop, events, hub, minigame arcade, rewards
+    │   ├── ai_quest.py        # AI infinite quest orchestrator
+    │   └── offline_narrative.py  # Built-in story rooms (works without API key)
+    │
+    ├── puzzles/               # Math puzzle generation
+    │   ├── puzzle_factory.py  # Procedural puzzle factory (all topics + difficulties)
+    │   └── ...
+    │
+    ├── minigames/             # 7 standalone minigames
+    │   ├── math_sprint.py
+    │   ├── rocket_launch.py
+    │   ├── bridge_builder.py
+    │   └── ...
+    │
+    ├── data/                  # Static data files
+    │   ├── achievements.json
+    │   └── shop_items.json
+    │
+    └── sounds/                # Optional WAV sound effects
 ```
+
 
 ---
 
