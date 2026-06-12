@@ -136,6 +136,16 @@ You can install the game directly from GitHub and run it from anywhere in your t
 pip install git+https://github.com/Axzo001/MathGame.git
 ```
 
+> 💡 **On Modern Linux (PEP 668 "externally-managed-environment" error):**
+> If your system blocks global installations, you can safely install it via `pipx`:
+> ```bash
+> pipx install git+https://github.com/Axzo001/MathGame.git
+> ```
+> Or install it using the system override flag (which is completely safe here as this project has **zero external dependencies**):
+> ```bash
+> pip install --break-system-packages git+https://github.com/Axzo001/MathGame.git
+> ```
+
 Once installed, play the game simply by running:
 
 ```bash
@@ -143,6 +153,7 @@ quantum-odyssey
 ```
 
 *Note: In this mode, your configurations and game saves are stored safely inside your user home directory at `~/.quantum-odyssey/`.*
+
 
 ---
 
